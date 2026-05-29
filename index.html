@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WallpaperHub | Discover Premium Curated Wallpapers</title>
+  <meta name="description" content="Discover, share, download, and organize high-fidelity premium aesthetic wallpapers. Join WallpaperHub today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- STICKY GLASSMORPHIC HEADER -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="brand-logo" id="logo-btn">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <polyline points="21 15 16 10 5 21" />
+        </svg>
+        <span>Wallpaper<span class="gradient-text">Hub</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="home" id="nav-home">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-btn" data-tab="categories" id="nav-categories">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Categories</span>
+        </button>
+        <button class="nav-btn" data-tab="favorites" id="nav-favorites">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span>Favorites</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Auth Profile Trigger -->
+        <button class="auth-action-btn" id="header-auth-btn">
+          <svg class="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+            <polyline points="10 17 15 12 10 7" />
+            <line x1="15" y1="12" x2="3" y2="12" />
+          </svg>
+          <span>Sign In</span>
+        </button>
+
+        <div class="user-avatar-trigger hidden" id="user-avatar-btn">
+          <img src="" alt="Avatar" class="avatar-img" id="header-avatar-img">
+          <span class="user-name-indicator" id="header-user-name">Guest</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="app-content">
+
+    <!-- HERO SECTION (Home Tab Only) -->
+    <section class="hero-section" id="hero-banner">
+      <div class="hero-container">
+        <h1 class="hero-title">Elevate Your Screen with <br><span class="gradient-text">Absolute Perfection</span></h1>
+        <p class="hero-subtitle">High-fidelity wallpapers curated by global creators. Persistent downloads, instant favoriting, and sleek layouts.</p>
+
+        <!-- Search Bar -->
+        <div class="search-container-box">
+          <div class="search-input-wrapper">
+            <svg class="search-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Search premium wallpapers..." id="gallery-search" autocomplete="off">
+            <button class="clear-search-btn hidden" id="clear-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Suggestion Pills -->
+        <div class="suggestion-wrapper">
+          <span class="suggest-label">Trending:</span>
+          <button class="suggest-pill" data-query="Cyberpunk">Cyberpunk</button>
+          <button class="suggest-pill" data-query="Space">Space</button>
+          <button class="suggest-pill" data-query="Minimalist">Minimalist</button>
+          <button class="suggest-pill" data-query="Abstract">Abstract</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT PANELS (Dynamic Views) -->
+
+    <!-- 1. HOME TAB PANEL -->
+    <section class="tab-panel active" id="panel-home">
+      <div class="section-header">
+        <h2 class="section-title">Curated <span class="gradient-text">Showcase</span></h2>
+        <p class="section-desc">Explore handpicked masterpieces updated hourly.</p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="wallpaper-grid" id="home-gallery-grid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 2. CATEGORIES TAB PANEL -->
+    <section class="tab-panel" id="panel-categories">
+      <div class="section-header">
+        <h2 class="section-title">Browse by <span class="gradient-text">Categories</span></h2>
+        <p class="section-desc">Find the perfect aesthetic tailored to your mood.</p>
+      </div>
+
+      <!-- Categories Filter Strip -->
+      <div class="category-selectors">
+        <button class="cat-pill active" data-category="all">All Wallpapers</button>
+        <button class="cat-pill" data-category="Cyberpunk">Cyberpunk</button>
+        <button class="cat-pill" data-category="Space">Space</button>
+        <button class="cat-pill" data-category="Abstract">Abstract</button>
+        <button class="cat-pill" data-category="Minimalist">Minimalist</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="wallpaper-grid" id="category-gallery-grid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 3. FAVORITES TAB PANEL -->
+    <section class="tab-panel" id="panel-favorites">
+      <!-- Guest Locked State -->
+      <div class="locked-state" id="favorites-locked">
+        <div class="glass-card locked-card">
+          <svg class="locked-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <h3>Unlock Your Custom Board</h3>
+          <p>Please sign in to save your personal favorites list. Keep your visual collection fully synchronized across any session.</p>
+          <button class="primary-btn pulse-anim" id="fav-lock-signin-btn">Sign In Now</button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="locked-state hidden" id="favorites-empty">
+        <div class="glass-card locked-card">
+          <svg class="locked-icon empty-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <h3>Your Gallery is Empty</h3>
+          <p>You haven't bookmarked any wallpapers yet. Head back to the gallery and click the heart icon on designs you love!</p>
+          <button class="primary-btn" id="fav-discover-btn">Explore curated designs</button>
+        </div>
+      </div>
+
+      <!-- Authenticated View -->
+      <div class="fav-auth-view hidden" id="favorites-content">
+        <div class="section-header">
+          <h2 class="section-title">My Personalized <span class="gradient-text">Board</span></h2>
+          <p class="section-desc">Your curated universe of elegant aesthetics.</p>
+        </div>
+        <div class="wallpaper-grid" id="favorites-gallery-grid">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROFILE TAB PANEL -->
+    <section class="tab-panel" id="panel-profile">
+      <!-- Guest Locked State -->
+      <div class="locked-state" id="profile-locked">
+        <div class="glass-card locked-card">
+          <svg class="locked-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <h3>Profile Workspace Locked</h3>
+          <p>Log in to view user details, modify your dynamic profile settings, choose personalized avatars, and view download metrics.</p>
+          <button class="primary-btn pulse-anim" id="profile-lock-signin-btn">Access Workspace</button>
+        </div>
+      </div>
+
+      <!-- Profile Workspace Content -->
+      <div class="profile-workspace hidden" id="profile-content">
+        <div class="profile-layout-grid">
+          <!-- Left side card (User Info & Settings) -->
+          <div class="glass-card profile-details-card">
+            <div class="profile-header-meta">
+              <div class="avatar-editor-wrapper">
+                <img src="" alt="User Avatar" class="profile-workspace-avatar" id="profile-avatar-display">
+                <div class="avatar-picker-overlay">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </div>
+              </div>
+              <h3 id="profile-name-display">UserName</h3>
+              <p class="user-meta-tagline" id="profile-email-display">user@wallpaperhub.com</p>
+            </div>
+
+            <!-- Avatar Selection Grid -->
+            <div class="avatar-selector-section">
+              <h4>Choose Custom Avatar</h4>
+              <div class="avatar-options-grid">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Felix" class="avatar-opt" data-seed="Felix" alt="Robot 1">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Aneka" class="avatar-opt" data-seed="Aneka" alt="Robot 2">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Oliver" class="avatar-opt" data-seed="Oliver" alt="Robot 3">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Snuggles" class="avatar-opt" data-seed="Snuggles" alt="Robot 4">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Milo" class="avatar-opt" data-seed="Milo" alt="Robot 5">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Sparky" class="avatar-opt" data-seed="Sparky" alt="Robot 6">
+              </div>
+            </div>
+
+            <!-- Stat strip -->
+            <div class="profile-stats-strip">
+              <div class="stat-box">
+                <span class="stat-val" id="profile-fav-count">0</span>
+                <span class="stat-lbl">Favorites</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val" id="profile-dl-count">0</span>
+                <span class="stat-lbl">Downloads</span>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="profile-action-rows">
+              <button class="danger-outline-btn w-100" id="profile-signout-btn">
+                <svg class="logout-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Sign Out Account</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right side details (Activity & History) -->
+          <div class="glass-card profile-history-card">
+            <h3>Account <span class="gradient-text">Activity Log</span></h3>
+            <div class="activity-log-timeline" id="profile-activity-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOCK FULLY-WORKING AUTHENTICATION MODAL -->
+  <div class="auth-modal-overlay hidden" id="auth-modal">
+    <div class="auth-modal-container">
+      <div class="glass-card auth-card" id="auth-card-flip">
+        
+        <!-- Modal Close Anchor -->
+        <button class="close-modal-btn" id="close-auth-modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+
+        <!-- Dynamic Header -->
+        <div class="auth-header">
+          <div class="auth-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+          </div>
+          <h2 id="auth-title">Welcome Back</h2>
+          <p id="auth-subtitle">Enter details to sync your aesthetic selections.</p>
+        </div>
+
+        <!-- Alert Notification Bar -->
+        <div class="auth-alert hidden" id="auth-alert-message">
+          <span class="alert-txt">Invalid email address format.</span>
+        </div>
+
+        <!-- AUTH FORMS (Swapped Reactively) -->
+        <form class="auth-form" id="auth-inputs-form" novalidate>
+          
+          <!-- Username input (Only shown for Sign Up) -->
+          <div class="input-form-group hidden" id="signup-name-group">
+            <label for="auth-username">User Name</label>
+            <div class="input-icon-box">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="auth-username" placeholder="Display name..." autocomplete="off">
+            </div>
+            <span class="field-validation-err" id="err-username"></span>
+          </div>
+
+          <!-- Email Input (Always shown) -->
+          <div class="input-form-group">
+            <label for="auth-email">Email Address</label>
+            <div class="input-icon-box">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" id="auth-email" placeholder="example@mail.com" required autocomplete="off">
+            </div>
+            <span class="field-validation-err" id="err-email"></span>
+          </div>
+
+          <!-- Password Input (Always shown) -->
+          <div class="input-form-group">
+            <label for="auth-password">Account Password</label>
+            <div class="input-icon-box">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="auth-password" placeholder="••••••••" required>
+              <button type="button" class="password-toggle-btn" id="password-toggle" aria-label="Toggle password visibility">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+            <span class="field-validation-err" id="err-password"></span>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="primary-btn auth-submit-btn w-100" id="auth-submit-btn-text">
+            <span>Sign In</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <!-- Toggle Switch Form -->
+        <div class="auth-toggle-prompt">
+          <span id="auth-toggle-prompt-text">Don't have an account yet?</span>
+          <button class="toggle-link-btn" id="auth-mode-toggle">Sign Up</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING APP FOOTER -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 WallpaperHub Inc. Crafted with Premium Aesthetics.</p>
+      <div class="footer-badges">
+        <span class="badge">4K Resolution</span>
+        <span class="badge">Unrestricted Downloads</span>
+        <span class="badge">Zero Advertisements</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
